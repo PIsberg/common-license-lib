@@ -17,6 +17,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A new `Central Bundle Shape` CI job builds the bundle on every pull request with the pinned Maven
   and checks its layout, so a toolchain change that breaks publishing fails a PR instead of a
   release. CI only: nothing changes in the jar.
+- Build and CI dependencies bumped to the latest stable releases: VibeTags processor 1.5.0 in both
+  builds (Maven was on 1.4.1 while Gradle had already moved), `github/codeql-action` 4.39.5 for
+  `init`, `autobuild` and `analyze` (`upload-sarif` was already there), Gradle wrapper 9.9.3,
+  `jacoco-maven-plugin` 0.8.16, `maven-surefire-plugin` 3.6.1, `central-publishing-maven-plugin`
+  0.12.0, `actions/setup-java` 6.3.0, `actions/dependency-review-action` 5.0.1,
+  `ossf/scorecard-action` 2.6.0, `sigstore/cosign-installer` 4.1.4, `step-security/harden-runner`
+  2.24.0. VibeTags 1.5.0 regenerates the same guardrail files as 1.4.1 here (checked with its cache
+  cleared). No runtime dependency exists, so nothing changes for consumers of the jar.
 
 ## [0.6.0] - 2026-10-10
 
