@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-08
+
+A build and release-pipeline release with no change to the library's API or behaviour. The jar is
+built from the same sources as 0.6.0. What changed is how it gets to Maven Central: `publish.yml`
+now deploys on a pinned Maven 3.9.16 after the runner image's Maven 3.10 got the v0.6.0 bundle
+rejected twice, and every pull request now builds and checks the Central bundle. Build and CI
+dependencies are on their latest stable releases.
+
 ### Changed
 
 - **`publish.yml` deploys on a pinned Maven 3.9.16.** The runner image's Maven moved to 3.10, under
